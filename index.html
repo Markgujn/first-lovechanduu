@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Ultimate Question</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        font-family: 'Trebuchet MS', Arial, sans-serif;
+        background: radial-gradient(circle at top, #1b1b2f, #000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #fff;
+    }
+
+    .container {
+        text-align: center;
+        padding: 40px 60px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #121212, #1f1f1f);
+        box-shadow: 0 0 40px rgba(255, 0, 80, 0.4);
+        animation: fadeIn 1.5s ease;
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 40px;
+        text-shadow: 0 0 15px rgba(255, 0, 80, 0.8);
+        letter-spacing: 1px;
+    }
+
+    button {
+        padding: 14px 36px;
+        font-size: 18px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        margin: 15px;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        letter-spacing: 1px;
+        touch-action: none;
+    }
+
+    #yesBtn {
+        background: linear-gradient(135deg, #00c853, #64dd17);
+        color: #000;
+        box-shadow: 0 0 20px rgba(100, 221, 23, 0.8);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 35px rgba(100, 221, 23, 1);
+    }
+
+    #noBtn {
+        background: linear-gradient(135deg, #d50000, #ff1744);
+        color: white;
+        position: fixed;
+        box-shadow: 0 0 20px rgba(255, 23, 68, 0.9);
+    }
+
+    #result {
+        margin-top: 35px;
+        font-size: 30px;
+        font-weight: bold;
+        min-height: 40px;
+        text-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    .boom {
+        color: #ff5252;
+        animation: explosion 0.4s ease-in-out 3;
+    }
+
+    @keyframes explosion {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.4) rotate(3deg); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>⚔️ Harsha is your first love?</h1>
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+
+    let accepted = false;
+    const padding = 30;
+
+    function moveNoButton() {
+        if (accepted) return;
+
+        const rect = noBtn.getBoundingClientRect();
+        const maxX = window.innerWidth - rect.width - padding;
+        const maxY = window.innerHeight - rect.height - padding;
+
+        const x = Math.random() * maxX + padding;
+        const y = Math.random() * maxY + padding;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // Desktop
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    // Mobile
+    noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    noBtn.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+        accepted = true;
+        noBtn.style.display = "none";
+
+        result.className = "boom";
+        result.innerHTML = "💥 BOOM 💥";
+
+        setTimeout(() => {
+            result.className = "";
+            result.innerHTML = "❤️ He is too ❤️";
+        }, 1200);
+    });
+</script>
+
+</body>
+</html>
